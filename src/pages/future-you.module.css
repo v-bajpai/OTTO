@@ -5,11 +5,11 @@
   align-items: start;
 }
 .planSources {
-  background: #eaf5fa;
-  border: 1px solid #bedae8;
-  color: #004977;
+  background: #e8f3f9;
+  border: 1px solid #dfe7ec;
+  color: #0f2b3d;
   padding: 16px 18px;
-  border-radius: 8px;
+  border-radius: 14px;
   display: flex;
   flex-wrap: wrap;
   gap: 10px 24px;
@@ -18,12 +18,12 @@
 }
 .planSources span {
   width: 100%;
-  color: #24465c;
+  color: #0f2b3d;
 }
 .panel {
   background: white;
-  border: 1px solid #dce5eb;
-  border-radius: 8px;
+  border: 1px solid #dfe7ec;
+  border-radius: 14px;
   padding: 20px;
   min-width: 0;
 }
@@ -34,7 +34,7 @@
 }
 .hint {
   font-size: 11px;
-  color: #718694;
+  color: #566d7c;
   line-height: 1.6;
   margin: 8px 0 0;
 }
@@ -69,12 +69,12 @@
 }
 .snapshot div {
   font-size: 11px;
-  color: #6a808c;
+  color: #566d7c;
 }
 .snapshot strong {
   display: block;
   font-size: 18px;
-  color: #004977;
+  color: #0f2b3d;
   letter-spacing: -0.5px;
   margin: 6px 0;
 }
@@ -84,7 +84,7 @@
   font-size: 12px;
   align-items: center;
   margin: 10px 0;
-  color: #536d7c;
+  color: #3f5666;
 }
 .branchActions {
   display: flex;
@@ -98,19 +98,19 @@
 .assumptions {
   font-size: 11px;
   line-height: 1.8;
-  color: #6a7e8a;
+  color: #566d7c;
   max-width: 1040px;
   margin: 18px 0;
 }
 .budget {
   font-size: 12px;
-  color: #536d7c;
+  color: #3f5666;
   line-height: 1.7;
   margin-top: 18px;
 }
 .selectedName {
   font-size: 12px;
-  color: #607482;
+  color: #3f5666;
   margin: 0 0 12px;
   overflow-wrap: anywhere;
 }
@@ -145,9 +145,9 @@
 .liveImpact {
   padding: 14px;
   margin: 14px 0 18px;
-  border-radius: 7px;
-  background: #eaf5fb;
-  color: #004977;
+  border-radius: 10px;
+  background: #e8f3f9;
+  color: #0f2b3d;
   display: grid;
   gap: 5px;
   font-size: 12px;
@@ -163,16 +163,16 @@
   margin: 16px 0;
 }
 .comparison div {
-  background: #f2f6f9;
+  background: #f3f6f8;
   padding: 12px;
-  border-radius: 6px;
+  border-radius: 10px;
   display: grid;
   gap: 7px;
   font-size: 11px;
 }
 .comparison strong {
   font-size: 20px;
-  color: #004977;
+  color: #0f2b3d;
   overflow-wrap: anywhere;
 }
 .jumpToChart {
@@ -211,7 +211,7 @@
   gap: 12px;
   flex-wrap: wrap;
   font-weight: 700;
-  color: #004977;
+  color: #0f2b3d;
   margin: 0 0 22px;
 }
 .yearField input {
@@ -230,4 +230,13 @@
   .snapshot {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* borderless cards */
+.panel,
+.planSources {
+  border: 0;
+}
+.layout {
+  gap: 12px;
 }

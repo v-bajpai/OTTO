@@ -487,17 +487,17 @@ function GrowthChart({
         role="img"
         aria-label={`Ten-year contribution illustration. Savings ${money(bank[10])}; investments ${money(invest[10])}.`}
       >
-        <line x1="24" y1="146" x2="364" y2="146" stroke="#dce5eb" />
+        <line x1="24" y1="146" x2="364" y2="146" stroke="#dfe7ec" />
         <polyline
           points={line(bank)}
           fill="none"
-          stroke="#7f9fb4"
+          stroke="#8a9eab"
           strokeWidth="3"
         />
         <polyline
           points={line(invest)}
           fill="none"
-          stroke="#0076a8"
+          stroke="#0073aa"
           strokeWidth="3"
         />
         <text x="24" y="169">

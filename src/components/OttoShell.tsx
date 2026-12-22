@@ -42,7 +42,7 @@ export function OttoShell({ children }: { children: ReactNode }) {
     <div className={styles.shell}>
       <header className={styles.header}>
         <Link to="/">
-          <OttoLogo />
+          <OttoLogo inverse />
         </Link>
         <div className={styles.headerRight}>
           <Select
@@ -70,7 +70,6 @@ export function OttoShell({ children }: { children: ReactNode }) {
         </div>
       </header>
       <aside className={styles.sidebar}>
-        <span className={styles.navLabel}>YOUR MONEY, YOUR PACE</span>
         <nav aria-label="Main navigation">
           {nav.map((n) => (
             <NavLink
@@ -87,16 +86,6 @@ export function OttoShell({ children }: { children: ReactNode }) {
             </NavLink>
           ))}
         </nav>
-        <div className={styles.bottom}>
-          <span className={styles.ottoDot}>
-            <OttoLogo compact inverse size={25} />
-          </span>
-          <p>
-            Built by Raveena + Vedika
-            <br />
-            <small>Technica 2026</small>
-          </p>
-        </div>
       </aside>
       <main className={styles.main}>
         <div className={styles.crumb}>
@@ -113,13 +102,13 @@ export function OttoShell({ children }: { children: ReactNode }) {
           <section
             role="status"
             aria-live="polite"
-            style={{ padding: "40px 0", color: "#607482" }}
+            style={{ padding: "40px 0", color: "#566d7c" }}
           >
             Loading your financial data…
           </section>
         )}
         <footer className={styles.footer}>
-          Built at Technica 2026
+          Built by Raveena + Vedika · Technica 2026
         </footer>
       </main>
       {!["/simulation", "/chat"].includes(location.pathname) && (

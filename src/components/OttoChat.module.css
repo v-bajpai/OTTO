@@ -5,25 +5,25 @@
   z-index: 65;
 }
 .launcher {
-  box-shadow: 0 4px 20px #003b5626 !important;
+  box-shadow: 0 4px 20px #0f2b3d26 !important;
 }
 .window {
   width: 350px;
   max-width: calc(100vw - 30px);
   background: white;
-  border: 1px solid #d4e1ea;
+  border: 1px solid #dfe7ec;
   border-radius: 10px;
-  box-shadow: 0 12px 40px #002a4633;
+  box-shadow: 0 12px 40px #0f2b3d33;
   margin-bottom: 12px;
   overflow: hidden;
-  color: #254b62;
+  color: #0f2b3d;
   font-size: 12px;
 }
 .window header {
   display: flex;
   justify-content: space-between;
   padding: 17px;
-  background: #f0f6fa;
+  background: #e8f3f9;
   align-items: center;
 }
 .window strong {
@@ -32,7 +32,7 @@
 .window small {
   display: block;
   font-size: 10px;
-  color: #6b8291;
+  color: #566d7c;
   margin-top: 5px;
 }
 .log {
@@ -46,7 +46,7 @@
 .log p {
   font-size: 12px;
   line-height: 1.7;
-  color: #667f8e;
+  color: #566d7c;
 }
 .log button {
   white-space: normal;
@@ -57,11 +57,11 @@
 .reply,
 .user {
   padding: 11px;
-  border-radius: 8px;
+  border-radius: 14px;
   font-size: 12px;
   line-height: 1.7;
   white-space: pre-wrap;
-  background: #edf3f7;
+  background: #f3f6f8;
 }
 .user {
   background: #004977;
@@ -73,7 +73,7 @@
   gap: 8px;
   padding: 14px;
   align-items: flex-end;
-  border-top: 1px solid #e3ebf0;
+  border-top: 1px solid #dfe7ec;
 }
 .window form textarea {
   font-size: 12px;
@@ -83,7 +83,7 @@
 .window footer {
   text-align: center;
   font-size: 9px;
-  color: #728895;
+  color: #566d7c;
   padding: 0 10px 12px;
 }
 .error {
@@ -111,11 +111,41 @@
     padding: 0;
     gap: 0;
     font-size: 0;
-    border: 1px solid #91c8e2;
+    border: 1px solid #0073aa;
   }
   .launcher svg {
     width: 20px;
     height: 20px;
     flex-shrink: 0;
+  }
+}
+
+.launcher {
+  background: var(--bar);
+}
+.window {
+  border: 0;
+  border-radius: 16px;
+}
+.window header {
+  background: var(--bar);
+  color: white;
+}
+.window header small {
+  color: #cfe0ea;
+}
+.window header button[aria-label] {
+  background: var(--chip);
+  color: white;
+}
+.user {
+  background: var(--primary);
+}
+@media (max-width: 1000px) {
+  .launcher {
+    left: auto;
+    right: 16px;
+    border: 0;
+    margin-left: auto;
   }
 }

@@ -4,7 +4,7 @@
 .help {
   font-size: 11px;
   line-height: 1.7;
-  color: #738995;
+  color: #566d7c;
   margin: 0 0 16px;
 }
 .statement {
@@ -12,7 +12,7 @@
   gap: 8px;
   font-size: 11px;
   font-weight: 700;
-  color: #426379;
+  color: #3f5666;
   margin-bottom: 18px;
 }
 .statement textarea {
@@ -28,9 +28,9 @@
   padding-right: 3px;
 }
 .item {
-  background: #f6f9fb;
-  border: 1px solid #e0e9ef;
-  border-radius: 7px;
+  background: #f3f6f8;
+  border: 1px solid #dfe7ec;
+  border-radius: 10px;
   padding: 12px;
   min-width: 0;
 }
@@ -47,7 +47,7 @@
   display: grid;
   gap: 6px;
   font-size: 10px;
-  color: #698492;
+  color: #566d7c;
   min-width: 0;
 }
 .item input {
@@ -69,9 +69,9 @@
   font:
     11px Arial,
     sans-serif;
-  color: #315970;
-  border: 1px solid #ccdce6;
-  border-radius: 5px;
+  color: #3f5666;
+  border: 1px solid #dfe7ec;
+  border-radius: 9px;
   background: white;
   padding: 0 7px;
 }
@@ -102,7 +102,7 @@
   margin: 10px 0;
 }
 .options summary {
-  color: #526f80;
+  color: #3f5666;
   font-size: 10px;
   cursor: pointer;
 }

@@ -230,7 +230,7 @@ export default function Approvals() {
                   key={r.id}
                   style={{
                     padding: "15px 0",
-                    borderBottom: "1px solid #e5edf2",
+                    borderBottom: "1px solid #dfe7ec",
                   }}
                 >
                   <div className={s.row}>
@@ -325,7 +325,7 @@ function ChargeList({ request }: { request: PaymentApproval }) {
       <div
         className={s.row}
         style={{
-          borderTop: "1px solid #e1e9ef",
+          borderTop: "1px solid #dfe7ec",
           paddingTop: 12,
           marginBottom: 18,
         }}

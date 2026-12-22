@@ -38,7 +38,7 @@ export function FutureChart({
       viewBox="0 0 720 290"
       style={{ width: "100%", overflow: "visible" }}
       role="img"
-      aria-label={`Modeled net worth from ${startYear} to ${endYear}. Gray shows current habits; dotted blue shows your changes. Use the buttons below to compare.`}
+      aria-label={`Modeled net worth from ${startYear} to ${endYear}. Gray shows current habits; dotted red shows your changes. Use the buttons below to compare.`}
     >
       <title>{`Net worth projections through ${endYear}`}</title>
       {[0, 0.25, 0.5, 0.75, 1].map((r) => {
@@ -50,13 +50,13 @@ export function FutureChart({
               x2="688"
               y1={y(value)}
               y2={y(value)}
-              stroke="#e8edf1"
+              stroke="#e6edf1"
             />
             <text
               x="48"
               y={y(value) + 4}
               textAnchor="end"
-              fill="#617985"
+              fill="#566d7c"
               fontSize="10"
             >
               {new Intl.NumberFormat("en-US", {
@@ -93,7 +93,7 @@ export function FutureChart({
           x={x((year - startYear) * 12)}
           y="269"
           textAnchor="middle"
-          fill="#617985"
+          fill="#566d7c"
           fontSize="11"
         >
           {year}

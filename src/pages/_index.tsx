@@ -72,50 +72,52 @@ export default function Overview() {
   ];
   return (
     <div className={s.page}>
-      <div className={s.heading}>
-        <div>
-          <span className={s.eyebrow}>
-            A LITTLE CLARITY. A LOT MORE POSSIBILITY.
+      <div className={s.snapshot}>
+        <div className={s.heading}>
+          <div>
+            <span className={s.eyebrow}>
+              A LITTLE CLARITY. A LOT MORE POSSIBILITY.
+            </span>
+            <h1>Your money, looking ahead.</h1>
+          </div>
+          <span className={s.badge}>
+            {source === "nessie" ? "Bank sandbox" : "Sample month"}
           </span>
-          <h1>Your money, looking ahead.</h1>
         </div>
-        <span className={s.badge}>
-          {source === "nessie" ? "Bank sandbox" : "Sample month"}
-        </span>
+        <section className={s.grid} aria-label="Account snapshot">
+          <article className={s.card}>
+            <span className={s.sub}>Checking</span>
+            <div className={s.value}>{money(state.checking)}</div>
+            <span className={s.sub}>
+              {source === "nessie"
+                ? "Available checking balance"
+                : "Starting checking balance"}
+            </span>
+          </article>
+          <article className={s.card}>
+            <span className={s.sub}>Savings</span>
+            <div className={s.value}>{money(state.savings)}</div>
+            <span className={s.sub}>
+              {source === "nessie"
+                ? "Available savings balance"
+                : "Starting savings balance"}
+            </span>
+          </article>
+          <article className={s.card}>
+            <span className={s.sub}>Modeled monthly room</span>
+            {missingIncome ? (
+              <h2>Paycheck data needed</h2>
+            ) : (
+              <div className={s.value}>{money(p.income - p.spending)}</div>
+            )}
+            <span className={s.sub}>
+              {missingIncome
+                ? "Connect income records to estimate your monthly room."
+                : "Income less bills and purchases; internal transfers excluded"}
+            </span>
+          </article>
+        </section>
       </div>
-      <section className={s.grid} aria-label="Account snapshot">
-        <article className={s.card}>
-          <span className={s.sub}>Checking</span>
-          <div className={s.value}>{money(state.checking)}</div>
-          <span className={s.sub}>
-            {source === "nessie"
-              ? "Available checking balance"
-              : "Starting checking balance"}
-          </span>
-        </article>
-        <article className={s.card}>
-          <span className={s.sub}>Savings</span>
-          <div className={s.value}>{money(state.savings)}</div>
-          <span className={s.sub}>
-            {source === "nessie"
-              ? "Available savings balance"
-              : "Starting savings balance"}
-          </span>
-        </article>
-        <article className={s.card}>
-          <span className={s.sub}>Modeled monthly room</span>
-          {missingIncome ? (
-            <h2>Paycheck data needed</h2>
-          ) : (
-            <div className={s.value}>{money(p.income - p.spending)}</div>
-          )}
-          <span className={s.sub}>
-            {missingIncome
-              ? "Connect income records to estimate your monthly room."
-              : "Income less bills and purchases; internal transfers excluded"}
-          </span>
-        </article>
-      </section>
       <section className={s.card + " " + s.spaced} aria-label="Idle cash">
         <div className={s.row}>
           <div>

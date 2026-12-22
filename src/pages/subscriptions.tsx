@@ -77,7 +77,7 @@ export default function Subscriptions() {
                 <li
                   key={bill.id + bill.date}
                   className={s.row}
-                  style={{ padding: "10px 0", borderTop: "1px solid #dce5eb" }}
+                  style={{ padding: "10px 0", borderTop: "1px solid #dfe7ec" }}
                 >
                   <div>
                     <strong>{bill.payee}</strong>

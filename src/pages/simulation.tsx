@@ -126,7 +126,7 @@ export function BalanceChart({
             x2="698"
             y1={y(value)}
             y2={y(value)}
-            stroke={value === 0 ? "#dca6a3" : "#e5edf3"}
+            stroke={value === 0 ? "#dca6a3" : "#e6edf1"}
             strokeDasharray={value === 0 ? "4 5" : undefined}
           />
           <text x="0" y={y(value) + 4} className={cx("chart-label")}>
@@ -145,6 +145,20 @@ export function BalanceChart({
         stroke="var(--chart-color-2)"
         strokeWidth="2"
         strokeDasharray="5 5"
+      />
+      <defs>
+        <pattern
+          id="otto-dots"
+          width="7"
+          height="7"
+          patternUnits="userSpaceOnUse"
+        >
+          <circle cx="2" cy="2" r="1.1" fill="#0073aa" opacity="0.55" />
+        </pattern>
+      </defs>
+      <polygon
+        points={`${x(0)},${y(Math.max(min, 0))} ${points(current.dailyBalances)} ${x(day)},${y(Math.max(min, 0))}`}
+        fill="url(#otto-dots)"
       />
       <polyline
         points={points(current.dailyBalances)}

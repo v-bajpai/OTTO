@@ -36,7 +36,7 @@ import s from "./future-you.module.css";
 import p from "../components/OttoPage.module.css";
 const exactMoney = (n: number) =>
   n.toLocaleString("en-US", { style: "currency", currency: "USD" });
-const colors = ["#0073aa", "#008577", "#7b61aa"];
+const colors = ["#0073aa", "#b36a12", "#008577"];
 export default function FutureYou() {
   const navigate = useNavigate();
   const d = useOttoData(),
@@ -109,7 +109,7 @@ export default function FutureYou() {
       {
         id: "baseline",
         name: "Keep current habits",
-        color: "#92a1ab",
+        color: "#8a9eab",
         projection: baseline,
       },
       ...branches,
@@ -118,7 +118,7 @@ export default function FutureYou() {
             {
               id: "preview",
               name: "With your changes",
-              color: "#0073aa",
+              color: "#d03027",
               projection: preview,
               preview: true,
             },
@@ -430,7 +430,7 @@ export default function FutureYou() {
             ))}
             {changed && (
               <p className={s.hint}>
-                Gray = current habits. Dotted blue = your live changes. Saving
+                Gray = current habits. Dotted red = your live changes. Saving
                 keeps a plan so you can compare it later.
               </p>
             )}
@@ -452,7 +452,7 @@ export default function FutureYou() {
           {active.projection.milestones.map((m) => (
             <div className={s.milestone} key={m.label}>
               {m.hit ? (
-                <CheckCircle2 size={15} color="#008577" />
+                <CheckCircle2 size={15} color="#0073aa" />
               ) : (
                 <Circle size={15} />
               )}{" "}
