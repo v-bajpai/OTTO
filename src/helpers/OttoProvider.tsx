@@ -7,6 +7,7 @@ import {
   useRef,
   type ReactNode,
 } from "react";
+import { useAuth } from "./AuthProvider";
 import { OttoState, type Source } from "./OttoState";
 import { fakeMonth } from "./fakeMonth";
 import { getNessie } from "../endpoints/nessie_GET.schema";
@@ -20,6 +21,7 @@ export function OttoProvider({ children }: { children: ReactNode }) {
     [loading, setLoading] = useState(true),
     [initialized, setInitialized] = useState(false),
     [notice, setNotice] = useState("");
+  const { user } = useAuth();
   const manual = useManualSubscriptions();
   const merged = useMemo(
     () => mergeManualSubscriptions(state, manual.items),
@@ -66,12 +68,13 @@ export function OttoProvider({ children }: { children: ReactNode }) {
     }
   }, []);
   useEffect(() => {
-    let saved: Source = "nessie";
+    // The sandbox bank needs a login; guests start on the sample month.
+    let saved: Source = user ? "nessie" : "demo";
     try {
       if (localStorage.getItem("otto-data-source") === "demo") saved = "demo";
     } catch {}
     void setSource(saved);
-  }, [setSource]);
+  }, [setSource, user]);
   useEffect(() => {
     if (source !== "nessie") return;
     const timer = window.setInterval(() => {

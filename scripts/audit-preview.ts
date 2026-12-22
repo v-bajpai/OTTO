@@ -1,11 +1,17 @@
 // Isolated QA server. No credentials and no external banking requests.
 import { createServer } from "vite";
 import { DatabaseSync } from "node:sqlite";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import superjson from "superjson";
 import { fakeMonth } from "../src/helpers/fakeMonth";
 import { chat } from "../worker/chat";
 import { grow } from "../worker/grow";
+import {
+  auth,
+  currentUser,
+  requireLogin,
+  LOGIN_REQUIRED,
+} from "../worker/auth";
 import {
   withGrowBalances,
   type Database,
@@ -13,7 +19,10 @@ import {
 } from "../worker/growLedger";
 import type { GrowBank } from "../worker/growBank";
 const sqlite = new DatabaseSync(":memory:");
-sqlite.exec(readFileSync("drizzle/0000_curvy_white_tiger.sql", "utf8"));
+for (const file of readdirSync("drizzle")
+  .filter((f) => f.endsWith(".sql"))
+  .sort())
+  sqlite.exec(readFileSync("drizzle/" + file, "utf8"));
 const db: Database = {
   prepare(sql) {
     let values: any[] = [];
@@ -95,13 +104,16 @@ async function handleQa(req: any, res: any, next: any) {
     const headers = new Headers();
     for (const [k, v] of Object.entries(req.headers))
       if (v) headers.set(k, Array.isArray(v) ? v.join(",") : v);
-    const request = new Request("http://127.0.0.1:3002" + req.url, {
-      method: req.method,
-      headers,
-      ...(!["GET", "HEAD"].includes(req.method || "GET")
-        ? { body: Buffer.concat(chunks) }
-        : {}),
-    });
+    const request = new Request(
+      `http://${req.headers.host || "127.0.0.1:3002"}` + req.url,
+      {
+        method: req.method,
+        headers,
+        ...(!["GET", "HEAD"].includes(req.method || "GET")
+          ? { body: Buffer.concat(chunks) }
+          : {}),
+      },
+    );
     if (req.url === "/_api/chat" && req.method === "POST") {
       const b: any = superjson.parse(Buffer.concat(chunks).toString());
       const q = b.messages?.at(-1)?.content;
@@ -118,16 +130,26 @@ async function handleQa(req: any, res: any, next: any) {
     const env = { NESSIE_KEY: "fake-qa-only", DB: db };
     const state = async () =>
       withGrowBalances((await bank.snapshot()).state, db);
-    const result =
-      req.url === "/_api/nessie"
-        ? new Response(superjson.stringify({ state: await state() }), {
-            headers: { "Content-Type": "application/json" },
-          })
-        : req.url === "/_api/grow"
-          ? await grow(request, env, () => {}, bank)
-          : req.url === "/_api/chat"
-            ? await chat(request, {}, state)
-            : new Response("Not found", { status: 404 });
+    const chatState = async () => {
+      if (!(await currentUser(request, db))) throw Error(LOGIN_REQUIRED);
+      return state();
+    };
+    const denied = ["/_api/nessie", "/_api/grow"].includes(req.url)
+      ? await requireLogin(request, db)
+      : null;
+    const result = denied
+      ? denied
+      : req.url === "/_api/auth"
+        ? await auth(request, db)
+        : req.url === "/_api/nessie"
+          ? new Response(superjson.stringify({ state: await state() }), {
+              headers: { "Content-Type": "application/json" },
+            })
+          : req.url === "/_api/grow"
+            ? await grow(request, env, () => {}, bank)
+            : req.url === "/_api/chat"
+              ? await chat(request, {}, chatState)
+              : new Response("Not found", { status: 404 });
     res.statusCode = result.status;
     result.headers.forEach((v, k) => res.setHeader(k, v));
     res.end(Buffer.from(await result.arrayBuffer()));

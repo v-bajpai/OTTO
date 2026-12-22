@@ -39,6 +39,7 @@ window.fetch = async (input, init) => {
         : input.url;
   if (!url.startsWith("/_api/")) return nativeFetch(input, init);
   const route = url.slice(6);
+  if (route === "auth") return nativeFetch(input, init);
   let data: unknown,
     status = 200;
   try {

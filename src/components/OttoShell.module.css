@@ -102,6 +102,10 @@
   padding: 0;
 }
 .crumb {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
   padding: 12px 8px;
   color: #566d7c;
   font-size: 12px;
@@ -109,6 +113,17 @@
 .crumb span {
   margin: 0 8px;
   color: #8a9eab;
+}
+.crumb a,
+.crumb button {
+  margin-left: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #00629b;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .notice {
   margin-bottom: 12px;

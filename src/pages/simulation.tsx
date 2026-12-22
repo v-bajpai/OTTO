@@ -22,7 +22,7 @@ const money = (amount: number) =>
     currency: "USD",
     maximumFractionDigits: 2,
   });
-const levels = [
+export const levels = [
   {
     name: "Manual",
     short: "You drive",

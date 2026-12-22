@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { NavLink, useLocation, Link } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -19,10 +19,11 @@ import {
 } from "./Select";
 import OttoChat from "./OttoChat";
 import { OttoLogo } from "./OttoLogo";
+import { useAuth } from "../helpers/AuthProvider";
 import { useOttoData } from "../helpers/useOttoData";
 import styles from "./OttoShell.module.css";
 const nav = [
-  { to: "/", name: "Overview", icon: LayoutDashboard },
+  { to: "/overview", name: "Overview", icon: LayoutDashboard },
   { to: "/simulation", name: "Simulation", icon: Activity },
   { to: "/grow", name: "Grow", icon: Sprout },
   { to: "/future-you", name: "Future You", icon: GitBranch },
@@ -31,6 +32,8 @@ const nav = [
   { to: "/chat", name: "Chat", icon: Activity },
 ];
 export function OttoShell({ children }: { children: ReactNode }) {
+  const { user, logout } = useAuth(),
+    [accountError, setAccountError] = useState("");
   const d = useOttoData(),
     location = useLocation(),
     title = nav.find((n) => n.to === location.pathname)?.name || "OTTO";
@@ -73,7 +76,6 @@ export function OttoShell({ children }: { children: ReactNode }) {
         <nav aria-label="Main navigation">
           {nav.map((n) => (
             <NavLink
-              end={n.to === "/"}
               to={n.to}
               aria-label={n.name}
               key={n.to}
@@ -89,8 +91,34 @@ export function OttoShell({ children }: { children: ReactNode }) {
       </aside>
       <main className={styles.main}>
         <div className={styles.crumb}>
-          OTTO <span>/</span> {title}
+          <div>
+            OTTO <span>/</span> {title}
+          </div>
+          {user ? (
+            <div>
+              Logged in as {user.name}
+              <button
+                onClick={() =>
+                  void logout().catch(() =>
+                    setAccountError("Could not log out. Try again."),
+                  )
+                }
+              >
+                Log out
+              </button>
+            </div>
+          ) : (
+            <div>
+              Exploring the demo
+              <Link to={`/login?next=${location.pathname}`}>Log in</Link>
+            </div>
+          )}
         </div>
+        {accountError && (
+          <div className={styles.notice} role="alert">
+            {accountError}
+          </div>
+        )}
         {d.notice && (
           <div className={styles.notice} role="status">
             {d.notice}

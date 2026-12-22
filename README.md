@@ -16,6 +16,12 @@ Built by Raveena and Vedika at Technica 2026 for Capital One’s Best Use of Nes
 - **Subscriptions:** recognize recurring bills, add manual entries, and track cancellation requests.
 - **Chat:** ask a free, rule-based financial assistant about the data and upcoming costs.
 
+## Intro page and accounts
+
+Visitors land on an intro page. They can sign up, log in, or explore the demo without an account. The demo uses the Sample month; the bank sandbox and Grow transfers need a login, which the Worker checks on every request.
+
+Passwords are stored only as salted PBKDF2 hashes, and logins use an HttpOnly cookie that lasts 7 days. There is no email verification or password reset yet. Plans and chats stay in the browser, separated by account. The sandbox bank and its transfer ledger are shared by everyone who logs in.
+
 ## How Nessie is used
 
 The server reads Capital One Nessie sandbox accounts, balances, bills, purchases, deposits, and transfers. Grow creates a sandbox transfer and verifies its receipt. A persistent ledger tracks confirmed moves because raw sandbox balances do not automatically settle. API keys stay on the server.
@@ -37,13 +43,13 @@ npm ci
 npm run dev
 ```
 
-The frontend opens at http://127.0.0.1:3001. The frontend-only development server does not provide banking API routes. For a complete local preview with an isolated mock bank and an in-memory ledger:
+The frontend opens at http://127.0.0.1:3001. The frontend-only development server does not provide banking or login API routes, so only the demo works there. For a complete local preview with an isolated mock bank and an in-memory ledger:
 
 ```sh
 node --import tsx scripts/audit-preview.ts
 ```
 
-Open http://127.0.0.1:3002. This preview needs no API keys and makes no external banking requests. Its data resets when the server restarts.
+Open http://127.0.0.1:3002. This preview needs no API keys and makes no external banking requests. Its data, including accounts, resets when the server restarts.
 
 ## Checks
 
@@ -60,7 +66,7 @@ The test suites cover simulation levels, randomized financial inputs, chat calcu
 
 `npm run build` bundles the frontend into the Worker at `dist/server/index.js` and includes the hosting metadata and D1 migrations. `.openai/hosting.json` belongs to the existing Sites deployment; importing this source does not transfer ownership of that hosted site.
 
-A separate deployment needs its own host configuration, a D1 database bound as `DB`, and the SQL migration in `drizzle/`. Set `NESSIE_KEY` privately as a server-side secret. Never commit a real key or expose it in browser code. Configure the sandbox accounts separately for your deployment. Other hosts require an adapter for the Worker API and persistent ledger.
+A separate deployment needs its own host configuration, a D1 database bound as `DB`, and the SQL migrations in `drizzle/`. Set `NESSIE_KEY` privately as a server-side secret. Never commit a real key or expose it in browser code. Configure the sandbox accounts separately for your deployment. Other hosts require an adapter for the Worker API and persistent ledger.
 
 ## Source export
 

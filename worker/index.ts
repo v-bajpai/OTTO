@@ -1,5 +1,6 @@
 import { withGrowBalances, type Database } from "./growLedger";
 import { grow } from "./grow";
+import { auth, currentUser, requireLogin, LOGIN_REQUIRED } from "./auth";
 import { chat, type ChatEnv } from "./chat";
 import superjson from "superjson";
 import { loadNessie } from "./nessie";
@@ -30,6 +31,11 @@ export default {
     ctx?: { waitUntil(p: Promise<unknown>): void },
   ) {
     const path = new URL(request.url).pathname;
+    if (path === "/_api/auth") return auth(request, env.DB);
+    if (path === "/_api/grow" || path === "/_api/nessie") {
+      const denied = await requireLogin(request, env.DB);
+      if (denied) return denied;
+    }
     if (path === "/_api/grow")
       return grow(
         request,
@@ -42,6 +48,8 @@ export default {
       );
     if (path === "/_api/chat" || path === "/_api/otto-chat")
       return chat(request, env, async () => {
+        // Without a login, chat answers from the sample month instead.
+        if (!(await currentUser(request, env.DB))) throw Error(LOGIN_REQUIRED);
         if (
           cached &&
           cached.key === env.NESSIE_KEY &&

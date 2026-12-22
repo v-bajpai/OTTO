@@ -25,7 +25,7 @@ export class ErrorBoundary extends Component<
                 for (const source of ["demo", "nessie"])
                   localStorage.removeItem("otto-habit-draft:" + source);
               } catch {}
-              window.location.href = "/";
+              window.location.href = "/overview";
             }
           }}
         >
