@@ -12,6 +12,7 @@ import {
   useLocation,
 } from "react-router-dom";
 import { AuthProvider, useAuth } from "./src/helpers/AuthProvider";
+import { DEMO_SITE } from "./src/helpers/demoSite";
 import { APP_PAGES } from "./src/helpers/nextPage";
 import { OttoProvider } from "./src/helpers/OttoProvider";
 import { OttoShell } from "./src/components/OttoShell";
@@ -66,14 +67,29 @@ function Inside() {
 }
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <AuthProvider>
         <Routes>
           <Route path="/" element={<Intro />} />
-          <Route path="/login" element={<Login key="login" mode="login" />} />
+          <Route
+            path="/login"
+            element={
+              DEMO_SITE ? (
+                <Navigate to="/" replace />
+              ) : (
+                <Login key="login" mode="login" />
+              )
+            }
+          />
           <Route
             path="/signup"
-            element={<Login key="signup" mode="signup" />}
+            element={
+              DEMO_SITE ? (
+                <Navigate to="/" replace />
+              ) : (
+                <Login key="signup" mode="signup" />
+              )
+            }
           />
           <Route path="*" element={<Inside />} />
         </Routes>

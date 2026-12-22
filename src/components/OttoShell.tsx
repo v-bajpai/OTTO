@@ -19,6 +19,7 @@ import {
 } from "./Select";
 import OttoChat from "./OttoChat";
 import { OttoLogo } from "./OttoLogo";
+import { DEMO_SITE } from "../helpers/demoSite";
 import { useAuth } from "../helpers/AuthProvider";
 import { useOttoData } from "../helpers/useOttoData";
 import styles from "./OttoShell.module.css";
@@ -47,30 +48,32 @@ export function OttoShell({ children }: { children: ReactNode }) {
         <Link to="/">
           <OttoLogo inverse />
         </Link>
-        <div className={styles.headerRight}>
-          <Select
-            value={d.source}
-            disabled={d.loading}
-            onValueChange={(v) => void d.setSource(v as "demo" | "nessie")}
-          >
-            <SelectTrigger className={styles.source} aria-label="Data source">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="nessie">Bank sandbox</SelectItem>
-              <SelectItem value="demo">Sample month</SelectItem>
-            </SelectContent>
-          </Select>
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            aria-label="Refresh banking data"
-            disabled={d.loading}
-            onClick={() => void d.refresh()}
-          >
-            <RefreshCw size={15} />
-          </Button>
-        </div>
+        {!DEMO_SITE && (
+          <div className={styles.headerRight}>
+            <Select
+              value={d.source}
+              disabled={d.loading}
+              onValueChange={(v) => void d.setSource(v as "demo" | "nessie")}
+            >
+              <SelectTrigger className={styles.source} aria-label="Data source">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="nessie">Bank sandbox</SelectItem>
+                <SelectItem value="demo">Sample month</SelectItem>
+              </SelectContent>
+            </Select>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Refresh banking data"
+              disabled={d.loading}
+              onClick={() => void d.refresh()}
+            >
+              <RefreshCw size={15} />
+            </Button>
+          </div>
+        )}
       </header>
       <aside className={styles.sidebar}>
         <nav aria-label="Main navigation">
@@ -110,7 +113,9 @@ export function OttoShell({ children }: { children: ReactNode }) {
           ) : (
             <div>
               Exploring the demo
-              <Link to={`/login?next=${location.pathname}`}>Log in</Link>
+              {!DEMO_SITE && (
+                <Link to={`/login?next=${location.pathname}`}>Log in</Link>
+              )}
             </div>
           )}
         </div>

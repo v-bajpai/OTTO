@@ -6,7 +6,7 @@ Your money. Looking ahead.
 
 Built by Raveena and Vedika at Technica 2026 for Capital One’s Best Use of Nessie track.
 
-[Open OTTO](https://otto-money-autopilot.brown-olive-8463.chatgpt.site/)
+**[Try the demo](https://v-bajpai.github.io/OTTO/)** · [Original hackathon version](https://otto-money-autopilot.brown-olive-8463.chatgpt.site/)
 
 ## What it does
 
@@ -63,6 +63,10 @@ npm run build
 ```
 
 The test suites cover simulation levels, randomized financial inputs, chat calculations, projection math, local storage, validation, and transfer concurrency and receipt handling. Tests do not guarantee a bug-free application.
+
+## Public demo
+
+`npm run build:demo` builds a version for GitHub Pages into `dist/demo`, with no server. It always uses the Sample month. Logins, the bank sandbox, and Grow transfers are hidden, and chat runs in the browser with the same rules. The built files live on the `gh-pages` branch.
 
 ## Deployment
 

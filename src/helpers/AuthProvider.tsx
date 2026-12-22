@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import superjson from "superjson";
+import { DEMO_SITE } from "./demoSite";
 import { claimGuestData, switchProfile, GUEST } from "./profile";
 
 export type User = { id: string; name: string; email: string };
@@ -51,8 +52,9 @@ export function useAuth() {
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null),
-    [ready, setReady] = useState(false),
+    [ready, setReady] = useState(DEMO_SITE),
     [guest, setGuest] = useState(() => {
+      if (DEMO_SITE) return true;
       try {
         return sessionStorage.getItem(GUEST_FLAG) === "1";
       } catch {
@@ -60,6 +62,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     });
   useEffect(() => {
+    if (DEMO_SITE) return;
     let active = true;
     request()
       .then((found) => {

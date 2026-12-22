@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { OttoLogo } from "../components/OttoLogo";
+import { DEMO_SITE } from "../helpers/demoSite";
 import { useAuth } from "../helpers/AuthProvider";
 import { fakeMonth } from "../helpers/fakeMonth";
 import { runSimulation } from "../helpers/runSimulation";
@@ -72,7 +73,7 @@ export default function Intro() {
         <Link to="/">
           <OttoLogo inverse />
         </Link>
-        {ready && (
+        {ready && !DEMO_SITE && (
           <nav aria-label="Account">
             {user ? (
               <Link className={s.solid} to="/overview">
@@ -105,6 +106,10 @@ export default function Intro() {
                 <Link className={s.solid} to="/overview">
                   Continue as {user.name} <ArrowRight size={16} />
                 </Link>
+              ) : DEMO_SITE ? (
+                <button className={s.solid} onClick={() => open("/overview")}>
+                  Explore the demo <ArrowRight size={16} />
+                </button>
               ) : (
                 <>
                   <Link className={s.solid} to="/signup">

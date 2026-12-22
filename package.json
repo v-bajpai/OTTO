@@ -5,6 +5,7 @@
     "dev": "vite --host 127.0.0.1",
     "check": "tsc --noEmit",
     "build": "node scripts/build-worker.mjs",
+    "build:demo": "node scripts/build-demo.mjs",
     "test": "node --import tsx --test src/scripts/*.test.ts",
     "test:nessie": "node --import tsx --test worker/*.test.ts",
     "db:generate": "drizzle-kit generate"

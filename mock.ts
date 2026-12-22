@@ -11,6 +11,7 @@ import { demoFutureReply } from "./src/helpers/demoFutureReply";
 import { changeWorkspace } from "./src/helpers/changeWorkspace";
 import { schema as workspaceSchema } from "./src/endpoints/workspace_POST.schema";
 import { schema as chatSchema } from "./src/endpoints/future-chat_POST.schema";
+import { DEMO_SITE } from "./src/helpers/demoSite";
 import type { Workspace } from "./src/helpers/ottoWorkspace";
 const nativeFetch = window.fetch.bind(window);
 let bankingState = fakeMonth;
@@ -40,6 +41,15 @@ window.fetch = async (input, init) => {
   if (!url.startsWith("/_api/")) return nativeFetch(input, init);
   const route = url.slice(6);
   if (route === "auth") return nativeFetch(input, init);
+  if (DEMO_SITE && route === "chat") {
+    // The Worker's chat only follows fixed rules, so the demo runs it right here.
+    const { chat } = await import("./worker/chat");
+    return chat(
+      new Request(new URL(url, window.location.origin), init),
+      {},
+      async () => fakeMonth,
+    );
+  }
   let data: unknown,
     status = 200;
   try {

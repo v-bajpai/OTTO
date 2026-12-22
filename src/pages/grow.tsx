@@ -1,3 +1,4 @@
+import { DEMO_SITE } from "../helpers/demoSite";
 import { useEffect, useState } from "react";
 import { RefreshCw, ShieldCheck, Sprout, Database } from "lucide-react";
 import { useOttoData } from "../helpers/useOttoData";
@@ -118,9 +119,12 @@ export default function Grow() {
           <div>
             {linked
               ? "Checking + savings · Sandbox accounts"
-              : "Load your connected sandbox accounts to make a savings move."}
+              : DEMO_SITE
+                ? "This demo uses made-up numbers. Change anything you like."
+                : "Load your connected sandbox accounts to make a savings move."}
           </div>
         </div>
+        {!DEMO_SITE && (
         <Button
           variant="outline"
           disabled={d.loading}
@@ -133,6 +137,7 @@ export default function Grow() {
               ? "Refresh accounts"
               : "Connect accounts"}
         </Button>
+        )}
       </section>
       {calculationError && (
         <p className={s.error} role="alert">
@@ -285,7 +290,11 @@ export default function Grow() {
             <b>{money(d.state.savings)}</b>
           </div>
         </div>
-        <GrowTransfer settings={settings} />
+        {DEMO_SITE ? (
+          <p>Moving money needs a login, so it’s turned off in this demo.</p>
+        ) : (
+          <GrowTransfer settings={settings} />
+        )}
         <details className={g.more}>
           <summary>What could savings earn?</summary>
           <label className={g.rate}>
