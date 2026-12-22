@@ -1,5 +1,7 @@
 # OTTO
 
+![OTTO's simulation and savings projection screens](docs/cover.jpg)
+
 Your money. Looking ahead.
 
 Built by Raveena and Vedika at Technica 2026 for Capital One’s Best Use of Nessie track.
