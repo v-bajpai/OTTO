@@ -1,6 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadNessie } from "./nessie";
+// OTTO only counts the current month, so tests with fixed dates need a fixed today.
+const october = {
+  apis: ["Date" as const],
+  now: new Date("2026-10-18T12:00:00Z"),
+};
 const responses: any[][] = [
   [
     { _id: "other", first_name: "Someone", last_name: "Else" },
@@ -68,7 +73,8 @@ test("missing key does not call upstream", async () => {
     /not configured/,
   );
 });
-test("sandbox purchases replace sample purchases and use the latest available month", async () => {
+test("sandbox purchases replace sample purchases and use the latest available month", async (t) => {
+  t.mock.timers.enable(october);
   const payloads = structuredClone(responses);
   payloads[3] = [
     {
@@ -121,7 +127,8 @@ test("invalid bills are quarantined while healthy balances remain", async () => 
   assert.equal(state.bills.length, 0);
   assert(state.warnings.some((w) => w.includes("invalid bill")));
 });
-test("day 31 is explicitly compressed, invalid calendar dates excluded, optional failures retain balances", async () => {
+test("day 31 is explicitly compressed, invalid calendar dates excluded, optional failures retain balances", async (t) => {
+  t.mock.timers.enable(october);
   const payloads = structuredClone(responses);
   payloads[2][0].recurring_date = 31;
   payloads[3] = [
